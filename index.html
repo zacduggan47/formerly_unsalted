@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salt — Restored Through Fasting</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --salt: #F5F0E8; --salt-dim: #C8BFAD; --stone: #1A1714; --stone-mid: #2C2825;
+    --stone-light: #3D3830; --ember: #B8860B; --ember-bright: #D4A017;
+    --text: #E8E0D4; --text-dim: #9A9088;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--stone); color: var(--text); font-family: 'Inter', sans-serif; font-weight: 300; overflow-x: hidden; }
+  body::before {
+    content: ''; position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 1000; opacity: 0.4;
+  }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 24px 40px; display: flex; justify-content: space-between; align-items: center;
+    background: linear-gradient(180deg, rgba(26,23,20,0.97) 0%, transparent 100%);
+  }
+  .nav-logo { font-family: 'Cinzel', serif; font-size: 18px; letter-spacing: 0.4em; color: var(--salt); text-decoration: none; }
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.25em; color: var(--text-dim); text-decoration: none; text-transform: uppercase; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--ember); }
+
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; text-align: center; padding: 80px 24px; position: relative;
+    background: radial-gradient(ellipse at 50% 0%, #2C2418 0%, var(--stone) 70%);
+  }
+  .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--ember), transparent); }
+  .eyebrow { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.35em; color: var(--ember); text-transform: uppercase; margin-bottom: 48px; opacity: 0; animation: fadeUp 1s ease 0.3s forwards; }
+  .hero-word { font-family: 'Cinzel', serif; font-size: clamp(96px, 20vw, 220px); font-weight: 700; line-height: 0.85; color: var(--salt); letter-spacing: -0.02em; opacity: 0; animation: fadeUp 1.2s ease 0.5s forwards; text-shadow: 0 0 120px rgba(212,160,23,0.15); }
+  .hero-sub { font-family: 'Cormorant Garamond', serif; font-size: clamp(18px, 3vw, 26px); font-weight: 300; font-style: italic; color: var(--salt-dim); margin-top: 32px; letter-spacing: 0.05em; opacity: 0; animation: fadeUp 1s ease 0.9s forwards; }
+  .scripture { margin-top: 64px; font-family: 'Cormorant Garamond', serif; font-size: clamp(14px, 2vw, 17px); font-style: italic; color: var(--text-dim); max-width: 480px; line-height: 1.8; opacity: 0; animation: fadeUp 1s ease 1.2s forwards; }
+  .scripture span { display: block; font-family: 'Cinzel', serif; font-style: normal; font-size: 10px; letter-spacing: 0.25em; color: var(--ember); margin-top: 12px; }
+  .hero-cta { margin-top: 56px; display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; opacity: 0; animation: fadeUp 1s ease 1.5s forwards; }
+
+  .section-label { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.4em; color: var(--ember); text-transform: uppercase; margin-bottom: 40px; }
+  h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 6vw, 58px); font-weight: 300; line-height: 1.15; color: var(--salt); margin-bottom: 32px; }
+  h2 em { font-style: italic; color: var(--ember-bright); }
+  p { font-size: 17px; line-height: 1.85; color: var(--text-dim); max-width: 640px; margin-bottom: 20px; }
+  p strong { color: var(--text); font-weight: 500; }
+  .divider { width: 100%; height: 1px; background: linear-gradient(90deg, transparent, var(--stone-light), transparent); max-width: 900px; margin: 0 auto; }
+  blockquote { font-family: 'Cormorant Garamond', serif; font-size: clamp(22px, 4vw, 32px); font-weight: 300; font-style: italic; line-height: 1.5; color: var(--salt); padding-left: 32px; border-left: 2px solid var(--ember); margin: 48px 0; }
+
+  .symptom-section { background: var(--stone-mid); padding: 120px 24px; }
+  .symptom-inner { max-width: 900px; margin: 0 auto; }
+  .symptom-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; margin-top: 56px; border-top: 1px solid var(--stone-light); border-left: 1px solid var(--stone-light); }
+  .symptom-item { padding: 32px 28px; border-right: 1px solid var(--stone-light); border-bottom: 1px solid var(--stone-light); }
+  .symptom-num { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.2em; color: var(--ember); margin-bottom: 12px; }
+  .symptom-item p { font-size: 15px; color: var(--text-dim); margin: 0; line-height: 1.6; }
+
+  .about-section { background: var(--stone-mid); padding: 120px 24px; }
+  .about-inner { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .about-credentials { margin-top: 32px; display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--stone-light); }
+  .credential { padding: 16px 0; border-bottom: 1px solid var(--stone-light); font-size: 14px; color: var(--text-dim); line-height: 1.5; display: flex; gap: 16px; align-items: flex-start; }
+  .credential::before { content: '—'; color: var(--ember); flex-shrink: 0; font-family: 'Cinzel', serif; }
+  .about-text p { max-width: 100%; }
+
+  .manifesto-section { padding: 120px 24px; text-align: center; background: linear-gradient(180deg, var(--stone) 0%, var(--stone-mid) 50%, var(--stone) 100%); }
+  .manifesto-inner { max-width: 640px; margin: 0 auto; }
+  .manifesto-lines { margin: 48px 0; }
+  .manifesto-line { font-family: 'Cormorant Garamond', serif; font-size: clamp(18px, 3.5vw, 28px); font-weight: 300; color: var(--salt-dim); line-height: 2.1; }
+  .manifesto-line.accent { color: var(--salt); font-weight: 600; }
+  .manifesto-line.gold { color: var(--ember-bright); font-style: italic; font-size: clamp(22px, 4vw, 36px); }
+
+  .offer-section { padding: 120px 24px; background: var(--stone); }
+  .offer-inner { max-width: 900px; margin: 0 auto; }
+  .offer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2px; margin-top: 64px; background: var(--stone-light); }
+  .offer-card { background: var(--stone); padding: 48px 36px; position: relative; transition: background 0.3s ease; }
+  .offer-card:hover { background: #1F1C19; }
+  .offer-card.featured { background: var(--stone-mid); padding-top: 60px; }
+  .offer-card.featured::before { content: 'Most Powerful'; position: absolute; top: 0; left: 0; right: 0; background: var(--ember); color: var(--stone); font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 0.2em; padding: 8px; text-align: center; }
+  .offer-tier { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.35em; color: var(--ember); margin-bottom: 16px; }
+  .offer-name { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 600; color: var(--salt); margin-bottom: 8px; }
+  .offer-price { font-family: 'Cinzel', serif; font-size: 20px; color: var(--ember-bright); margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--stone-light); }
+  .offer-price span { font-size: 12px; color: var(--text-dim); font-family: 'Inter', sans-serif; font-weight: 300; }
+  .offer-list { list-style: none; margin-bottom: 40px; }
+  .offer-list li { font-size: 14px; color: var(--text-dim); line-height: 1.7; padding: 10px 0; border-bottom: 1px solid var(--stone-light); display: flex; gap: 12px; align-items: flex-start; }
+  .offer-list li::before { content: '—'; color: var(--ember); flex-shrink: 0; }
+
+  .awards-section { background: var(--stone-mid); padding: 120px 24px; }
+  .awards-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+  .award-row { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 64px; }
+  .award-card { width: 170px; background: var(--stone); border: 1px solid var(--stone-light); padding: 0 0 24px; display: flex; flex-direction: column; align-items: center; transition: border-color 0.3s; }
+  .award-card:hover { border-color: var(--ember); }
+  .award-bar { width: 100%; height: 6px; background: var(--ember); margin-bottom: 24px; }
+  .award-bar.silver { background: var(--salt-dim); }
+  .award-bar.white { background: var(--salt); }
+  .award-icon { width: 72px; height: 72px; background: var(--stone-mid); border: 1px solid var(--stone-light); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+  .award-icon svg { width: 32px; height: 32px; fill: var(--ember-bright); }
+  .award-number { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 0.3em; color: var(--ember); margin-bottom: 6px; }
+  .award-title { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 600; color: var(--salt); margin-bottom: 6px; }
+  .award-days { font-family: 'Inter', sans-serif; font-size: 11px; color: var(--text-dim); letter-spacing: 0.05em; }
+
+  .cases-section { padding: 120px 24px; background: var(--stone); }
+  .cases-inner { max-width: 900px; margin: 0 auto; }
+  .cases-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2px; margin-top: 64px; background: var(--stone-light); }
+  .case-card { background: var(--stone-mid); padding: 40px 32px; }
+  .case-tag { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 0.3em; color: var(--ember); margin-bottom: 20px; }
+  .case-headline { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--salt); line-height: 1.3; margin-bottom: 20px; }
+  .case-body { font-size: 14px; line-height: 1.75; color: var(--text-dim); margin: 0; max-width: 100%; }
+  .case-result { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--stone-light); font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.2em; color: var(--ember-bright); }
+  .cases-coming { background: var(--stone); border: none; padding: 60px 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px; }
+  .cases-coming p { font-size: 13px; color: var(--text-dim); margin: 0; max-width: 100%; font-style: italic; }
+
+  .cta-section { padding: 120px 24px; text-align: center; background: radial-gradient(ellipse at 50% 100%, #2C2418 0%, var(--stone) 70%); }
+  .cta-inner { max-width: 560px; margin: 0 auto; }
+
+  .btn-primary { display: inline-block; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--stone); background: var(--ember-bright); padding: 18px 48px; text-decoration: none; transition: all 0.3s ease; border: 1px solid var(--ember-bright); cursor: pointer; }
+  .btn-primary:hover { background: var(--salt); border-color: var(--salt); }
+  .btn-secondary { display: inline-block; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ember); background: transparent; padding: 18px 48px; text-decoration: none; transition: all 0.3s ease; border: 1px solid var(--ember); cursor: pointer; }
+  .btn-secondary:hover { background: var(--ember); color: var(--stone); }
+
+  footer { border-top: 1px solid var(--stone-light); padding: 48px 24px; text-align: center; }
+  .footer-logo { font-family: 'Cinzel', serif; font-size: 22px; color: var(--salt); letter-spacing: 0.3em; margin-bottom: 16px; }
+  footer p { font-size: 12px; color: var(--text-dim); margin: 0; text-align: center; max-width: 100%; letter-spacing: 0.08em; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 720px) {
+    .nav-links { display: none; }
+    .about-inner { grid-template-columns: 1fr; gap: 40px; }
+    .hero-cta { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">SALT</a>
+  <ul class="nav-links">
+    <li><a href="#story">Story</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#offer">The Path</a></li>
+    <li><a href="#cases">Results</a></li>
+    <li><a href="#join">Join</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="eyebrow">Matthew 5 · 13</p>
+  <h1 class="hero-word">SALT</h1>
+  <p class="hero-sub">Restored through fasting</p>
+  <p class="scripture">
+    "You are the salt of the earth. But if the salt loses its saltiness, how can it be made salty again?"
+    <span>— Jesus Christ</span>
+  </p>
+  <p style="font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 0.3em; color: var(--salt-dim); margin-top: 48px; opacity: 0; animation: fadeUp 1s ease 1.7s forwards; text-transform: uppercase;">You've consumed enough.</p>
+  <div class="hero-cta" style="margin-top: 24px;">
+    <a href="#join" class="btn-primary">Begin the Fast</a>
+    <a href="#story" class="btn-secondary">Our Story</a>
+  </div>
+</section>
+
+<!-- SYMPTOMS -->
+<section class="symptom-section">
+  <div class="symptom-inner">
+    <p class="section-label fade-in">The Diagnosis</p>
+    <h2 class="fade-in">You already know <em>something is wrong.</em></h2>
+    <p class="fade-in">Pornography and short form content are not just bad habits. They are burning out your nervous system, destroying your attention span, and draining the life force you were given to build something real.</p>
+    <p class="fade-in" style="font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 0.3em; color: var(--ember); text-transform: uppercase; margin-top: 8px;">You've consumed enough.</p>
+    <div class="symptom-grid">
+      <div class="symptom-item fade-in"><p class="symptom-num">01</p><p>You struggle to get things done. You procrastinate on what matters most.</p></div>
+      <div class="symptom-item fade-in"><p class="symptom-num">02</p><p>You sleep late. Your mornings are wasted. You feel behind before the day starts.</p></div>
+      <div class="symptom-item fade-in"><p class="symptom-num">03</p><p>You feel nervous around beautiful women. You know you should be confident. You aren't.</p></div>
+      <div class="symptom-item fade-in"><p class="symptom-num">04</p><p>You feel burnt out, overwhelmed, exhausted — even when you haven't done anything.</p></div>
+      <div class="symptom-item fade-in"><p class="symptom-num">05</p><p>You watch self-improvement content for hours. Your behaviour doesn't change.</p></div>
+      <div class="symptom-item fade-in"><p class="symptom-num">06</p><p>You have good streaks. Then one bad day destroys everything. The cycle repeats.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story" style="padding: 120px 24px;">
+  <div style="max-width:900px; margin:0 auto;">
+    <p class="section-label fade-in">The Founder's Story</p>
+    <h2 class="fade-in">I tried everything. <em>Nothing stuck.</em></h2>
+    <p class="fade-in">I spent years in the stop-start cycle. Dramatic relapses. Good streaks shattered by one bad day. I paid a friend £1000 to help me quit. I drove to a mountain alone and walked into the wilderness for two days after a full night of scrolling.</p>
+    <p class="fade-in">I was a lifelong atheist. I had done two Vipassana meditation retreats. I had a psychology degree. I had been through alcoholism and out the other side. I had explored psychedelics seriously. I was not someone who lacked self-awareness or the willingness to go to extreme lengths to find an answer.</p>
+    <p class="fade-in">I was watching Hamza. Hours of self-improvement content every day. But the YouTube <strong>was part of the problem.</strong> Hours of mental stimulation, zero change in behaviour. Sophisticated procrastination dressed up as growth.</p>
+    <blockquote class="fade-in">"I was engaged and still struggling. Every fibre of my discipline fought against it. The flesh was weak."</blockquote>
+    <p class="fade-in">Everything changed when I quit social media entirely. I found the wisdom of the Orthodox Church Fathers. I started speaking openly with other men. And I completed my first 40-day fast.</p>
+    <p class="fade-in">I got promoted at work. I felt exuberant — like a 12 year old boy again. Focused, confident, present. For the first time in years I felt like myself.</p>
+    <p class="fade-in"><strong>Salt exists because I had no community, no structure, no one who had actually walked through it. Now you do.</strong></p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MANIFESTO -->
+<section class="manifesto-section">
+  <div class="manifesto-inner">
+    <p class="section-label fade-in">The Manifesto</p>
+    <div class="manifesto-lines">
+      <p class="manifesto-line fade-in">You are the salt of the earth.</p>
+      <p class="manifesto-line fade-in">Salt can lose its saltiness.</p>
+      <p class="manifesto-line accent fade-in">Pornography makes you tasteless.</p>
+      <p class="manifesto-line accent fade-in">Distraction makes you useless.</p>
+      <p class="manifesto-line gold fade-in" style="margin-top: 16px;">You've consumed enough.</p>
+      <p class="manifesto-line fade-in" style="margin-top:8px;">The question has always been —</p>
+      <p class="manifesto-line gold fade-in">how is salt restored?</p>
+      <p class="manifesto-line accent fade-in">Through fasting.</p>
+      <p class="manifesto-line fade-in">This is what we do here.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about-section">
+  <div class="about-inner">
+    <div class="about-text">
+      <p class="section-label fade-in">About</p>
+      <h2 class="fade-in" style="font-size: clamp(30px,4vw,46px);">This is not theory.<br><em>I lived it.</em></h2>
+      <p class="fade-in">I am not a pastor or therapist looking in from outside. I am a psychology graduate, a former alcoholic, a former psychonaut and a lifelong atheist who tried every secular solution available — and found that ancient wisdom did what modern self-help could not.</p>
+      <p class="fade-in">I have been addicted to pornography since the age of 13. I know exactly what you are dealing with. And I know exactly what works.</p>
+      <blockquote class="fade-in" style="font-size: clamp(17px, 2.5vw, 22px); margin: 40px 0 0;">I've sold drugs. Slept around. Travelled six continents. I tried everything. I promise you I did far worse than you — and you are not broken. You are not unworthy. You are not unredeemable.</blockquote>
+    </div>
+    <div>
+      <div class="about-credentials fade-in">
+        <div class="credential">Bachelor of Psychology — Murdoch University</div>
+        <div class="credential">Founder — Peddle Perth Tourism</div>
+        <div class="credential">SaaS Business Development Rep</div>
+        <div class="credential">Addicted to pornography from age 13</div>
+        <div class="credential">2× Vipassana Meditation Retreats</div>
+        <div class="credential">Former alcoholic</div>
+        <div class="credential">Lifelong atheist</div>
+        <div class="credential">Former psychonaut</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section id="offer" class="offer-section">
+  <div class="offer-inner">
+    <p class="section-label fade-in">The Path</p>
+    <h2 class="fade-in">Choose your <em>level of commitment.</em></h2>
+    <p class="fade-in">Whether you want to be a monk, a husband or a soldier — chastity is required. The only question is how seriously you want to be helped.</p>
+    <div class="offer-grid">
+
+      <div class="offer-card fade-in">
+        <p class="offer-tier">The Brotherhood</p>
+        <p class="offer-name">Community</p>
+        <p class="offer-price">£29 <span>/ month</span></p>
+        <ul class="offer-list">
+          <li>Private Skool brotherhood</li>
+          <li>Teaching, resources and theology</li>
+          <li>Sleep and diet protocols</li>
+          <li>Access to 40-day challenge groups</li>
+          <li>Brotherhood accountability</li>
+        </ul>
+        <a href="#join" class="btn-primary">Join Now</a>
+      </div>
+
+      <div class="offer-card fade-in">
+        <p class="offer-tier">The Fast</p>
+        <p class="offer-name">40-Day Challenge</p>
+        <p class="offer-price">£200 <span>/ fast · 3× per year</span></p>
+        <ul class="offer-list">
+          <li>Group Zoom calls throughout</li>
+          <li>Personal blocker setup call</li>
+          <li>Accountability partner matching</li>
+          <li>Sleep and diet resources</li>
+          <li>Salt Award mailed on completion</li>
+        </ul>
+        <a href="#join" class="btn-primary">Join the Fast</a>
+      </div>
+
+      <div class="offer-card featured fade-in">
+        <p class="offer-tier">Full Restoration</p>
+        <p class="offer-name">1-on-1 Consulting</p>
+        <p class="offer-price">£2,000 <span>upfront · £2,000 on completion</span></p>
+        <ul class="offer-list">
+          <li>Personal intake and assessment call</li>
+          <li>Weekly 1-on-1 Zoom calls</li>
+          <li>Direct access to your consultant</li>
+          <li>Blocker setup and monitoring</li>
+          <li>You only pay the second half when you are free</li>
+          <li>Salt Award mailed on completion</li>
+        </ul>
+        <a href="#join" class="btn-primary">Apply Now</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards" class="awards-section">
+  <div class="awards-inner">
+    <p class="section-label fade-in">The Salt Awards</p>
+    <h2 class="fade-in">Every award is a <em>life restored.</em></h2>
+    <p class="fade-in" style="margin: 0 auto 0; text-align:center; max-width:520px;">Mailed on completion. Physical proof. A name on our wall.</p>
+    <div class="award-row fade-in">
+      <div class="award-card">
+        <div class="award-bar"></div>
+        <div class="award-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+        </div>
+        <p class="award-number">40 DAYS</p>
+        <p class="award-title">The Pillar</p>
+        <p class="award-days">First Fast Complete</p>
+      </div>
+      <div class="award-card">
+        <div class="award-bar white"></div>
+        <div class="award-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        </div>
+        <p class="award-number">1 YEAR</p>
+        <p class="award-title">The Salt</p>
+        <p class="award-days">One Year Restored</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section id="cases" class="cases-section">
+  <div class="cases-inner">
+    <p class="section-label fade-in">Results</p>
+    <h2 class="fade-in">Men who <em>walked through it.</em></h2>
+    <p class="fade-in">These are not testimonials. These are lives.</p>
+    <div class="cases-grid fade-in">
+      <div class="case-card">
+        <p class="case-tag">CASE STUDY · 001</p>
+        <p class="case-headline">"From OnlyFans to Engaged and Building"</p>
+        <p class="case-body">Meet James. When we first spoke he hadn't slept before 2am in three years. He was spending £200 a month on subscriptions and hadn't approached a woman in real life since university. He was 28, intelligent, and completely stuck. Six months after his first 40-day fast he had deleted every subscription, launched a small business and met the woman he is now engaged to.</p>
+        <p class="case-result">180 DAYS RESTORED · TIER II AWARD</p>
+      </div>
+      <div class="case-card">
+        <p class="case-tag">CASE STUDY · 002</p>
+        <p class="case-headline">"I Got My Promotion. Then I Got My Confidence Back."</p>
+        <p class="case-body">Meet Daniel. He had tried NoFap seven times. He knew the theory cold. What he didn't have was a structure that could survive a hard week. We set up his blockers together, matched him with an accountability brother, and he completed the full 40 days. Three months later he was promoted and described feeling — for the first time in years — like he could look people in the eye.</p>
+        <p class="case-result">40 DAYS RESTORED · TIER I AWARD</p>
+      </div>
+      <div class="cases-coming">
+        <p class="award-number" style="margin:0 0 8px;">YOUR STORY HERE</p>
+        <p>The next case study is being written right now. It might be yours.</p>
+        <a href="#join" class="btn-secondary" style="margin-top:20px;">Begin the Fast</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="join" class="cta-section">
+  <div class="cta-inner">
+    <p class="section-label fade-in">Are You Ready?</p>
+    <h2 class="fade-in" style="text-align:center;">A monk or a husband.<br><em>Either way — chaste.</em></h2>
+    <p class="fade-in" style="text-align:center; margin: 0 auto 48px;">We do hard things here. The 40-day fast is where it begins. Salt is restored through fasting.</p>
+    <p class="fade-in" style="font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 0.3em; color: var(--ember); text-transform: uppercase; text-align:center; margin-bottom: 40px;">You've consumed enough.</p>
+    <div class="fade-in" style="display:flex; gap:16px; flex-wrap:wrap; justify-content:center;">
+      <a href="#" class="btn-primary">Begin the Fast — £200</a>
+      <a href="#" class="btn-secondary">Join Community — £29/mo</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="footer-logo">SALT</p>
+  <p>Restored through fasting &nbsp;·&nbsp; You are the salt of the earth.</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
